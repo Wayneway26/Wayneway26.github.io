@@ -73,54 +73,15 @@ function Header({ activeSection, scrolled }) {
 
 function Hero() {
   return (
-    <section id="top" className="hero" aria-labelledby="name">
-      <div className="shell hero-layout">
-        <div className="hero-content">
-          <p className="eyebrow hero-label">2027 届 · 后端开发 / AI Agent</p>
-          <h1 id="name">{profile.name}<span>{profile.englishName}</span></h1>
-          <p className="hero-tagline">{profile.tagline}</p>
-          <p className="hero-description">{profile.description}</p>
-          <div className="actions">
-            <a className="button primary" href="#work">查看项目 <span aria-hidden="true">↗</span></a>
-            <a className="button" href="#contact">联系我 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <aside className="profile-card" aria-label="个人概况">
-          <div className="profile-avatar" aria-hidden="true">魏</div>
-          <p className="profile-role">{profile.role}</p>
-          <dl className="hero-facts">
-            {profile.facts.map(({ label, value }) => (
-              <div key={label}>
-                <dt>{{ Status: "到岗状态", Education: "教育背景", Focus: "求职方向", Stack: "主要语言" }[label]}</dt>
-                <dd>{label === "Status" && <span className="live-dot" aria-hidden="true" />}{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
+    <section id="top" className="hero shell" aria-labelledby="name">
+      <h1 id="name">{profile.name}</h1>
+      <p className="hero-role">{profile.role}</p>
+      <p className="hero-meta">上海工程技术大学硕士 · 2027 届 · 可提前实习</p>
+      <div className="actions">
+        <a className="button primary" href="#work">查看项目</a>
+        <a className="button" href="#contact">联系我</a>
       </div>
     </section>
-  );
-}
-
-function About() {
-  const stats = [
-    [experience.length, "段实习经历"],
-    [projects.length, "个代表项目"],
-    [education.filter((item) => item.period.includes("论文")).length, "篇期刊论文"],
-  ];
-
-  return (
-    <>
-      <section className="shell about" aria-label="近况">
-        <p className="eyebrow">关于我</p>
-        <div className="reveal">
-          <p className="about-intro">{profile.about}</p>
-          <ul className="stats">
-            {stats.map(([count, label]) => <li key={label}><strong>{String(count).padStart(2, "0")}</strong>{label}</li>)}
-          </ul>
-        </div>
-      </section>
-    </>
   );
 }
 
@@ -128,7 +89,7 @@ function Section({ id, title, children }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
       <div className="shell">
-        <div className="section-heading reveal">
+        <div className="section-heading">
           <h2 id={`${id}-title`}>{title}</h2>
         </div>
         <div className="section-content">{children}</div>
@@ -139,7 +100,7 @@ function Section({ id, title, children }) {
 
 function ExperienceCard({ item }) {
   return (
-    <article className="experience reveal">
+    <article className="experience">
       <div className="time"><span>{item.period}</span></div>
       <div>
         <div className="experience-heading">
@@ -191,12 +152,11 @@ function Contact() {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="shell contact-grid">
-        <div className="reveal">
-          <p className="eyebrow">保持联系</p>
+        <div>
           <h2 id="contact-title">实习与项目合作</h2>
           <p className="contact-intro">{profile.contactIntro}</p>
         </div>
-        <div className="contact-links reveal">
+        <div className="contact-links">
           <button className="copy-email" type="button" onClick={copyEmail}>
             <span ref={emailRef} className="email-address">
               {profile.email.slice(0, atIndex)}<wbr />{profile.email.slice(atIndex)}
@@ -220,11 +180,8 @@ function usePageEffects(rootRef, progressRef) {
 
   useEffect(() => {
     const root = rootRef.current;
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const sections = navigation.map(({ id }) => root.querySelector(`#${id}`));
-    const reveals = [...root.querySelectorAll(".reveal")];
     let scrollFrame = 0;
-    let revealObserver;
     document.documentElement.classList.add("has-js");
 
     function updateScroll() {
@@ -243,28 +200,6 @@ function usePageEffects(rootRef, progressRef) {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
     }
 
-    function onMotionChange() {
-      if (reducedMotion.matches) {
-        reveals.forEach((item) => item.classList.remove("pending"));
-        revealObserver?.disconnect();
-      }
-    }
-
-    if ("IntersectionObserver" in window && !reducedMotion.matches) {
-      revealObserver = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.remove("pending");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-      for (const item of reveals) {
-        if (item.getBoundingClientRect().top < innerHeight) continue;
-        item.classList.add("pending");
-        revealObserver.observe(item);
-      }
-    }
-
     updateScroll();
     // The initial URL can point directly at a section.
     scheduleScrollUpdate();
@@ -272,16 +207,12 @@ function usePageEffects(rootRef, progressRef) {
     resizeObserver.observe(root);
     window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
     window.addEventListener("resize", scheduleScrollUpdate);
-    reducedMotion.addEventListener("change", onMotionChange);
 
     return () => {
       cancelAnimationFrame(scrollFrame);
       resizeObserver.disconnect();
-      revealObserver?.disconnect();
-      reveals.forEach((item) => item.classList.remove("pending"));
       window.removeEventListener("scroll", scheduleScrollUpdate);
       window.removeEventListener("resize", scheduleScrollUpdate);
-      reducedMotion.removeEventListener("change", onMotionChange);
       document.documentElement.classList.remove("has-js");
     };
   }, [rootRef, progressRef]);
@@ -300,7 +231,6 @@ export default function App() {
       <Header scrolled={scrolled} activeSection={activeSection} />
       <main>
         <Hero />
-        <About />
         <Section id="experience" title="实习经历">
           {experience.map((item) => <ExperienceCard key={item.period} item={item} />)}
         </Section>
@@ -309,7 +239,7 @@ export default function App() {
         </Section>
         <Section id="stack" title="技能栈">
           {skills.map((skill) => (
-            <div key={skill.title} className="skill-row reveal">
+            <div key={skill.title} className="skill-row">
               <h3>{skill.title}</h3>
               <ul>{skill.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
