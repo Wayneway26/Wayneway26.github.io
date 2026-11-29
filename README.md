@@ -111,3 +111,7 @@ section grows past five entries, that is the point at which to introduce one.
 ## License
 
 MIT. Take the CSS tokens if they're useful.
+
+## React portfolio
+
+The portfolio at `/portfolio/` uses React and Vite. Edit `portfolio-src/src/content.json` for content and `portfolio-src/src/App.jsx` for components. See [portfolio development](portfolio-src/README.md) for commands. Run `npm ci` once before the build commands above. Build before pushing, and commit the generated `portfolio/` directory alongside the source.

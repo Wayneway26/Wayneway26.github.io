@@ -1,0 +1,254 @@
+{
+  "profile": {
+    "name": "魏亿恒",
+    "englishName": "Wei Yiheng",
+    "year": "2026",
+    "role": "后端开发 / AI Agent 工程",
+    "tagline": "做后端，也做能落地的 AI Agent。",
+    "description": "做过金融数据溯源、移动端自动化测试和语音训练数据处理。用 Python 和 Go 开发后端，也把 RAG 和工具调用接入实际业务流程。",
+    "about": "曾在汇丰、保时捷中国研发中心和科大讯飞 AI 研究院实习，分别参与金融数据工具、自动化测试后端与语音训练数据流水线的开发。",
+    "github": "https://github.com/Wayneway26",
+    "githubName": "Wayneway26",
+    "email": "w1hilovemusic1226@outlook.com",
+    "contactIntro": "欢迎联系我交流后端开发、AI Agent 工程方向的实习机会与项目合作。",
+    "facts": [
+      {
+        "label": "Status",
+        "value": "2027 届 · 可提前实习"
+      },
+      {
+        "label": "Education",
+        "value": "上海工程技术大学 · 硕士在读"
+      },
+      {
+        "label": "Focus",
+        "value": "后端开发 / AI Agent"
+      },
+      {
+        "label": "Stack",
+        "value": "Python / Go / SQL"
+      }
+    ],
+    "ticker": [
+      "Python",
+      "Go",
+      "SQL",
+      "RAG",
+      "AI Agent",
+      "LangGraph",
+      "MCP",
+      "自动化测试",
+      "数据处理"
+    ]
+  },
+  "experience": [
+    {
+      "period": "2026.07 — 2026.10",
+      "title": "后端开发工程师",
+      "organization": "香港上海汇丰银行 · 软件工程部",
+      "paragraphs": [
+        "开发金融数据血缘工具、业务分析 Agent 和代码审查 Agent。"
+      ],
+      "highlights": [
+        "用 Python 和 SQL 解析上下游依赖，结合 LLM 与 RAG 支持自然语言血缘查询和加工路径追踪，覆盖约 80 张业务表、600 个字段。",
+        "用 TypeScript 和 Python 开发分析界面与后端接口，封装 6 个分析工具和 5 类质量校验规则，自动执行百万级数据的差异检测与根因定位。",
+        "通过 GitHub Webhook 监听 Pull Request，结合 MCP 工具和代码差异上下文，在合入前生成行级审查评论。"
+      ],
+      "tags": [
+        "Python",
+        "SQL",
+        "TypeScript",
+        "RAG",
+        "MCP",
+        "GitHub Webhook"
+      ],
+      "link": null
+    },
+    {
+      "period": "2026.03 — 2026.06",
+      "title": "后端开发工程师",
+      "organization": "保时捷中国研发中心 · 软件自动化测试团队",
+      "paragraphs": [
+        "开发车机与移动端 App 自动化测试后端。"
+      ],
+      "highlights": [
+        "用 Python 接入 Android 和 iOS 的底层驱动，封装设备控制、触控手势等 20 多个可复用接口，供测试用例调用。",
+        "参与开发基于 LangGraph 和 LangChain 的测试 Agent，整理 100 多份测试规范、接口文档与历史用例，完成 30 个典型场景的初步验证，覆盖测试代码生成和执行反馈。"
+      ],
+      "tags": [
+        "Python",
+        "ADB",
+        "uiautomator2",
+        "idb",
+        "LangGraph",
+        "LangChain"
+      ],
+      "link": null
+    },
+    {
+      "period": "2025.09 — 2026.02",
+      "title": "语音算法工程师",
+      "organization": "科大讯飞 AI 研究院 · TTS 算法团队",
+      "paragraphs": [
+        "参与多语种语音训练数据流水线和音素级对齐优化。"
+      ],
+      "highlights": [
+        "在 GPU 集群编排数据校验、音频预处理、声学特征提取等 6 个模块，使用 LMDB 打包训练数据，累计处理约 1 万小时小语种语料。",
+        "参与 G2P 转换和音素级对齐优化，改进对齐校验与过滤策略，识别并过滤约 8% 的异常样本。",
+        "参与约 2 万小时英语语料的批量处理，编写 Python 脚本完成清洗、文本规范化、特征提取、对齐检查和 LMDB 数据集构建。"
+      ],
+      "tags": [
+        "Python",
+        "TTS",
+        "G2P",
+        "LMDB",
+        "GPU 集群"
+      ],
+      "link": null
+    }
+  ],
+  "projects": [
+    {
+      "period": "2026.09 — 2026.10",
+      "title": "gfot 多 Agent 生态管理系统",
+      "organization": "个人开源项目",
+      "paragraphs": [
+        "用 Electron 和 Node.js 构建 macOS 客户端，在一个入口管理本地项目、任务和对话，支持状态查看与中断恢复。"
+      ],
+      "highlights": [
+        "实现本地模型代理，支持 Codex 登录凭证导入及兼容 API 接入，加入凭证加密存储、日志脱敏和受限代理授权。",
+        "通过 Python 适配层集成 Google Harness²，在经过过滤的项目副本上生成可审查的提示词和执行约束，经用户采用后用于后续任务。"
+      ],
+      "tags": [
+        "Electron",
+        "Node.js",
+        "Python",
+        "Codex",
+        "Harness"
+      ],
+      "link": {
+        "label": "查看 gfot 源码",
+        "url": "https://github.com/Wayneway26/gfot"
+      }
+    },
+    {
+      "period": "2026.07 — 2026.08",
+      "title": "非遗文化电子商城微信小程序",
+      "organization": "校企合作 · Go 后端开发",
+      "paragraphs": [
+        "负责商城 REST API、业务模块和表结构设计，覆盖登录、商品、购物车、订单、优惠券与会员权益。"
+      ],
+      "highlights": [
+        "用 Go、Gin 和 GORM 开发后端，采用 JWT 鉴权，使用 MySQL 持久化业务数据、Redis 管理缓存与临时状态。",
+        "接入微信支付和会员虚拟支付，通过事务与行锁保证权益发放的原子性和幂等性，增加定时补单应对通知丢失及客户端中断。",
+        "协调备案、域名和腾讯云资源，使用 Docker 部署，并配套数据备份和版本回退流程。"
+      ],
+      "tags": [
+        "Go",
+        "Gin",
+        "GORM",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "微信支付"
+      ],
+      "link": null
+    }
+  ],
+  "education": [
+    {
+      "period": "2024.09 — 2027.06",
+      "title": "上海工程技术大学",
+      "organization": "硕士",
+      "paragraphs": [
+        "材料与化工（AI 大模型方向）"
+      ],
+      "highlights": [],
+      "tags": [],
+      "link": null
+    },
+    {
+      "period": "2019.09 — 2023.06",
+      "title": "郑州轻工业大学",
+      "organization": "本科",
+      "paragraphs": [
+        "数据科学与大数据技术 - 人工智能系"
+      ],
+      "highlights": [],
+      "tags": [],
+      "link": null
+    },
+    {
+      "period": "2025 · 论文",
+      "title": "超声图像超分辨率重建",
+      "organization": "",
+      "paragraphs": [
+        "Super Resolution Reconstruction of Sonograms Using Residual Dense Conditional Generative Adversarial Network",
+        "Sensors 2025, 25, 6694 - SCI 二区"
+      ],
+      "highlights": [],
+      "tags": [],
+      "link": {
+        "label": "查看论文",
+        "url": "https://doi.org/10.3390/s25216694"
+      }
+    },
+    {
+      "period": "2025 · 获奖",
+      "title": "蓝桥杯上海赛区一等奖",
+      "organization": "",
+      "paragraphs": [
+        "程序设计大赛，单人排名第十。"
+      ],
+      "highlights": [],
+      "tags": [],
+      "link": null
+    }
+  ],
+  "skills": [
+    {
+      "title": "开发语言",
+      "items": [
+        "Python",
+        "Go",
+        "Java",
+        "C++",
+        "SQL",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "后端与交付",
+      "items": [
+        "Gin",
+        "GORM",
+        "Node.js",
+        "MySQL",
+        "Redis",
+        "JWT",
+        "Docker",
+        "GitHub Webhook"
+      ]
+    },
+    {
+      "title": "AI 工程",
+      "items": [
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "LangChain",
+        "MCP",
+        "Codex"
+      ]
+    },
+    {
+      "title": "测试与语音数据",
+      "items": [
+        "Android / iOS 自动化",
+        "TTS",
+        "G2P",
+        "LMDB"
+      ]
+    }
+  ]
+}

@@ -2,11 +2,20 @@
   "name": "wayneway26.github.io",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal site — tactile minimalist tech, zero runtime dependencies.",
+  "description": "Personal site with a React portfolio, built with Vite.",
   "license": "MIT",
   "scripts": {
     "dev": "python3 -m http.server 4173",
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --strict"
+    "build": "npm run build:portfolio && node scripts/build.mjs",
+    "check": "npm run build:portfolio && node scripts/build.mjs --strict",
+    "dev:portfolio": "vite --host 127.0.0.1",
+    "build:portfolio": "node scripts/build-portfolio.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
   }
 }

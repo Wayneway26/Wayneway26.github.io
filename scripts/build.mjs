@@ -152,7 +152,7 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
 for (const entry of readdirSync(root)) {
-  if (["dist", "node_modules", "scripts", ".git", "package.json", "package-lock.json"].includes(entry)) continue;
+  if (["dist", "node_modules", "scripts", ".git", "package.json", "package-lock.json", "portfolio-src", "vite.config.mjs"].includes(entry)) continue;
   cpSync(join(root, entry), join(dist, entry), { recursive: true });
 }
 writeFileSync(join(dist, ".nojekyll"), "");
