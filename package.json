@@ -12,8 +12,10 @@
     "build:portfolio": "node scripts/build-portfolio.mjs"
   },
   "dependencies": {
+    "poisson-disk-sampling": "^2.3.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "simplex-noise": "^4.0.3"
   },
   "devDependencies": {
     "vite": "^8.4.0"

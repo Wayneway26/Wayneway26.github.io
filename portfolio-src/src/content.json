@@ -3,14 +3,13 @@
     "name": "魏亿恒",
     "englishName": "Wei Yiheng",
     "year": "2026",
-    "role": "后端开发 / AI Agent 工程",
+    "role": "AI · 后端开发 · 数据开发 · 运维部署",
     "tagline": "做后端，也做能落地的 AI Agent。",
-    "description": "做过金融数据溯源、移动端自动化测试和语音训练数据处理。用 Python 和 Go 开发后端，也把 RAG 和工具调用接入实际业务流程。",
     "about": "曾在汇丰、保时捷中国研发中心和科大讯飞 AI 研究院实习，分别参与金融数据工具、自动化测试后端与语音训练数据流水线的开发。",
     "github": "https://github.com/Wayneway26",
     "githubName": "Wayneway26",
     "email": "w1hilovemusic1226@outlook.com",
-    "contactIntro": "欢迎联系我交流后端开发、AI Agent 工程方向的实习机会与项目合作。",
+    "contactIntro": "欢迎联系我交流后端开发、数据工程方向的实习机会与项目合作。",
     "facts": [
       {
         "label": "Status",
@@ -22,23 +21,12 @@
       },
       {
         "label": "Focus",
-        "value": "后端开发 / AI Agent"
+        "value": "后端开发 / 数据工程"
       },
       {
         "label": "Stack",
-        "value": "Python / Go / SQL"
+        "value": "Python、Go、Java、TS、SQL"
       }
-    ],
-    "ticker": [
-      "Python",
-      "Go",
-      "SQL",
-      "RAG",
-      "AI Agent",
-      "LangGraph",
-      "MCP",
-      "自动化测试",
-      "数据处理"
     ]
   },
   "experience": [
@@ -100,6 +88,7 @@
       "tags": [
         "Python",
         "TTS",
+        "ETL",
         "G2P",
         "LMDB",
         "GPU 集群"
@@ -246,6 +235,7 @@
       "items": [
         "Android / iOS 自动化",
         "TTS",
+        "ETL",
         "G2P",
         "LMDB"
       ]

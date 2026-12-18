@@ -1,12 +1,18 @@
+import ParticleField from "./ParticleField.jsx";
+import { Mini } from "./Features.jsx";
 import React, { useEffect, useRef, useState } from "react";
 import content from "./content.json";
 
 const { profile, experience, projects, education, skills } = content;
 const navigation = [
-  { id: "experience", label: "经历" },
-  { id: "work", label: "项目" },
-  { id: "stack", label: "技能" },
-  { id: "education", label: "教育与成果" },
+  { id: "experience", label: "经历", title: "实习经历", prefix: "job",
+    items: experience.map(item => [item.organization.split(" · ")[0], item.title]) },
+  { id: "work", label: "项目", title: "代表项目", prefix: "project",
+    items: projects.map(item => [item.title, item.organization]) },
+  { id: "stack", label: "技能", title: "技术栈", prefix: "skill",
+    items: skills.map(item => [item.title, item.items.slice(0,3).join(" · ")]) },
+  { id: "education", label: "教育与成果", title: "教育与成果", prefix: "edu",
+    items: education.map(item => [item.title, item.organization || item.period]) },
   { id: "contact", label: "联系" },
 ];
 
@@ -22,47 +28,98 @@ function GitHubLink({ children = "GitHub", className = "" }) {
 }
 
 function Header({ activeSection, scrolled }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef(null);
+  const [mobile, setMobile] = useState(false);
+  const [open, setOpen] = useState(null);
+  const header = useRef(null);
+  const toggle = useRef(null);
+  const pinned = useRef(null);
 
-  useEffect(() => {
-    function onEscape(event) {
-      if (event.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-        menuRef.current?.focus();
-      }
-    }
-    document.addEventListener("keydown", onEscape);
-    return () => document.removeEventListener("keydown", onEscape);
-  }, [menuOpen]);
-
-  function closeMenu() {
-    if (menuOpen) menuRef.current?.focus({ preventScroll: true });
-    setMenuOpen(false);
+  function expand(id, pin = false) {
+    pinned.current = pin ? id : null;
+    setOpen(id);
   }
 
+  function close() {
+    expand(null);
+    setMobile(false);
+  }
+
+  useEffect(() => {
+    function outside(event) {
+      if (!header.current.contains(event.target)) close();
+    }
+    const breakpoint = matchMedia("(max-width: 767px)");
+    breakpoint.addEventListener("change", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      breakpoint.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, []);
+
+  useEffect(() => {
+    function escape(event) {
+      if (event.key !== "Escape") return;
+      if (open) {
+        header.current.querySelector('[aria-controls="links-' + open + '"]').focus();
+        expand(null);
+      } else if (mobile) {
+        close();
+        toggle.current.focus();
+      }
+    }
+    document.addEventListener('keydown', escape);
+    return () => document.removeEventListener('keydown', escape);
+  }, [open, mobile]);
+
   return (
-    <header className={`site-header${scrolled ? " scrolled" : ""}`}>
+    <header ref={header} className={`site-header${scrolled || open || mobile ? " scrolled" : ""}`}
+      onPointerLeave={e => {
+        if (e.pointerType === "mouse" && !mobile && !pinned.current) expand(null);
+      }}>
       <div className="shell header-inner">
-        <a className="brand" href="#top" aria-label="回到顶部" onClick={closeMenu}>
-          <strong>WYH</strong><span>Portfolio</span>
+        <a className="brand" href="#top" aria-label="回到顶部" onClick={close}>
+          <Mini /><span>Wayne</span>
         </a>
-        <button
-          ref={menuRef}
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "关闭菜单" : "打开菜单"}
-          aria-expanded={menuOpen}
-          aria-controls="navigation"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
+        <button ref={toggle} className="menu-toggle" type="button"
+          aria-label={mobile ? "关闭菜单" : "打开菜单"} aria-expanded={mobile}
+          aria-controls="navigation" onClick={() => mobile ? close() : setMobile(true)}>
           <span /><span />
         </button>
         <nav id="navigation" className="navigation" aria-label="页面导航">
-          {navigation.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} onClick={closeMenu}>
-              {label}
-            </a>
+          {navigation.map(({ id, label, title, items, prefix }) => (
+            <div key={id} className="nav-group" onPointerEnter={e => {
+              if (e.pointerType === "mouse" && !mobile && open !== id) expand(items ? id : null);
+            }} onBlur={e => {
+              if (!mobile && open === id && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) expand(null);
+            }}>
+              <a className="nav-label" href={`#${id}`} aria-current={activeSection === id ? "location" : undefined}
+                onClick={close}>{label}</a>
+              {items && <>
+                <button className="nav-label" aria-expanded={open === id} aria-controls={`links-${id}`}
+                  data-current={activeSection === id} onClick={() => expand(pinned.current === id ? null : id, true)}>
+                  {label}<span aria-hidden="true" />
+                </button>
+                <div className="mega" id={`links-${id}`} hidden={open !== id}>
+                  <div className="shell mega-inner">
+                    <div className="overview">
+                      <h2>{title}</h2>
+                      <a href={`#${id}`} onClick={close}>查看概览 <span aria-hidden="true">↘</span></a>
+                    </div>
+                    <div className="destinations">
+                      {items.map(([name, detail], i) => (
+                        <a key={name} href={`#${prefix}-${i}`} onClick={close}>
+                          <span aria-hidden="true">0{i+1}</span>
+                          <div>{name}<small>{detail}</small></div>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </>}
+            </div>
           ))}
         </nav>
         <GitHubLink className="header-github" />
@@ -75,13 +132,8 @@ function Hero() {
   return (
     <section id="top" className="hero" aria-labelledby="name">
       <div className="shell hero-content">
-        <p className="eyebrow hero-label">Portfolio — {profile.year}</p>
         <h1 id="name">{profile.name}</h1>
-        <p className="eyebrow hero-meta">
-          <span>{profile.englishName}</span><span className="divider" /><span>{profile.role}</span>
-        </p>
-        <p className="hero-tagline">{profile.tagline}</p>
-        <p className="hero-description">{profile.description}</p>
+        <p className="hero-role">{profile.role}</p>
         <div className="actions">
           <a className="button primary" href="#experience">查看经历 <span aria-hidden="true">↓</span></a>
           <GitHubLink />
@@ -100,7 +152,6 @@ function Hero() {
 }
 
 function About() {
-  const ticker = profile.ticker.join("　✳　 ") + "　✳　";
   const stats = [
     [experience.length, "段实习经历"],
     [projects.length, "个代表项目"],
@@ -108,20 +159,15 @@ function About() {
   ];
 
   return (
-    <>
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker-track"><span>{ticker}</span><span>{ticker}</span></div>
+    <section className="shell about" aria-label="近况">
+      <p className="eyebrow"><span className="dot" aria-hidden="true" />Now — {profile.year}</p>
+      <div className="reveal">
+        <p className="about-intro">{profile.about}</p>
+        <ul className="stats">
+          {stats.map(([count, label]) => <li key={label}><strong>{String(count).padStart(2, "0")}</strong>{label}</li>)}
+        </ul>
       </div>
-      <section className="shell about" aria-label="近况">
-        <p className="eyebrow"><span className="dot" aria-hidden="true" />Now — {profile.year}</p>
-        <div className="reveal">
-          <p className="about-intro">{profile.about}</p>
-          <ul className="stats">
-            {stats.map(([count, label]) => <li key={label}><strong>{String(count).padStart(2, "0")}</strong>{label}</li>)}
-          </ul>
-        </div>
-      </section>
-    </>
+    </section>
   );
 }
 
@@ -139,9 +185,9 @@ function Section({ id, number, title, children }) {
   );
 }
 
-function ExperienceCard({ item }) {
+function ExperienceCard({ item, id }) {
   return (
-    <article className="experience reveal">
+    <article id={id} className="experience reveal">
       <div className="time"><span>{item.period}</span></div>
       <div>
         <div className="experience-heading">
@@ -216,13 +262,12 @@ function Contact() {
   );
 }
 
-function usePageEffects(rootRef, progressRef, glowRef) {
+function usePageEffects(rootRef, progressRef) {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    const glow = glowRef.current;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const sections = navigation.map(({ id }) => root.querySelector(`#${id}`));
     const reveals = [...root.querySelectorAll(".reveal")];
@@ -234,6 +279,7 @@ function usePageEffects(rootRef, progressRef, glowRef) {
       scrollFrame = 0;
       const maxScroll = document.documentElement.scrollHeight - innerHeight;
       const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      root.classList.toggle("reading", scrollY > innerHeight * .48);
       progressRef.current.style.transform = `scaleX(${progress})`;
       setScrolled(scrollY > 12);
       const active = maxScroll > 0 && scrollY >= maxScroll - 2
@@ -246,18 +292,7 @@ function usePageEffects(rootRef, progressRef, glowRef) {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
     }
 
-    function onPointerMove(event) {
-      if (event.pointerType !== "mouse" || reducedMotion.matches) return;
-      glow.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
-      glow.classList.add("active");
-    }
-
-    function hideGlow() {
-      glow.classList.remove("active");
-    }
-
     function onMotionChange() {
-      hideGlow();
       if (reducedMotion.matches) {
         reveals.forEach((item) => item.classList.remove("pending"));
         revealObserver?.disconnect();
@@ -286,8 +321,6 @@ function usePageEffects(rootRef, progressRef, glowRef) {
     resizeObserver.observe(root);
     window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
     window.addEventListener("resize", scheduleScrollUpdate);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", hideGlow);
     reducedMotion.addEventListener("change", onMotionChange);
 
     return () => {
@@ -297,13 +330,10 @@ function usePageEffects(rootRef, progressRef, glowRef) {
       reveals.forEach((item) => item.classList.remove("pending"));
       window.removeEventListener("scroll", scheduleScrollUpdate);
       window.removeEventListener("resize", scheduleScrollUpdate);
-      window.removeEventListener("pointermove", onPointerMove);
-      document.documentElement.removeEventListener("pointerleave", hideGlow);
       reducedMotion.removeEventListener("change", onMotionChange);
       document.documentElement.classList.remove("has-js");
-      hideGlow();
     };
-  }, [rootRef, progressRef, glowRef]);
+  }, [rootRef, progressRef]);
 
   return { scrolled, activeSection };
 }
@@ -311,33 +341,32 @@ function usePageEffects(rootRef, progressRef, glowRef) {
 export default function App() {
   const rootRef = useRef(null);
   const progressRef = useRef(null);
-  const glowRef = useRef(null);
-  const { scrolled, activeSection } = usePageEffects(rootRef, progressRef, glowRef);
+  const { scrolled, activeSection } = usePageEffects(rootRef, progressRef);
 
   return (
     <div ref={rootRef}>
-      <div ref={glowRef} className="pointer-glow" aria-hidden="true" />
+      <ParticleField />
       <div ref={progressRef} className="progress" aria-hidden="true" />
       <Header scrolled={scrolled} activeSection={activeSection} />
       <main>
         <Hero />
         <About />
         <Section id="experience" number="01" title="实习经历">
-          {experience.map((item) => <ExperienceCard key={item.period} item={item} />)}
+          {experience.map((item,i) => <ExperienceCard id={"job-"+i} key={item.period} item={item} />)}
         </Section>
         <Section id="work" number="02" title="代表项目">
-          {projects.map((item) => <ExperienceCard key={item.title} item={item} />)}
+          {projects.map((item,i) => <ExperienceCard id={"project-"+i} key={item.title} item={item} />)}
         </Section>
         <Section id="stack" number="03" title="技能栈">
           {skills.map((skill, index) => (
-            <div key={skill.title} className="skill-row reveal">
+            <div id={"skill-"+index} key={skill.title} className="skill-row reveal">
               <h3><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{skill.title}</h3>
               <ul>{skill.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
           ))}
         </Section>
         <Section id="education" number="04" title="教育与成果">
-          {education.map((item) => <ExperienceCard key={item.title} item={item} />)}
+          {education.map((item,i) => <ExperienceCard id={"edu-"+i} key={item.title} item={item} />)}
         </Section>
         <Contact />
       </main>
