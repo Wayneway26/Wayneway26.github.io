@@ -1,14 +1,15 @@
 import ParticleField from "./ParticleField.jsx";
+import LaunchShowcase from "./LaunchShowcase.jsx";
 import { Mini } from "./Features.jsx";
 import React, { useEffect, useRef, useState } from "react";
 import content from "./content.json";
 
 const { profile, experience, projects, education, skills } = content;
 const navigation = [
-  { id: "experience", label: "经历", title: "实习经历", prefix: "job",
-    items: experience.map(item => [item.organization.split(" · ")[0], item.title]) },
   { id: "work", label: "项目", title: "代表项目", prefix: "project",
     items: projects.map(item => [item.title, item.organization]) },
+  { id: "experience", label: "经历", title: "实习经历", prefix: "job",
+    items: experience.map(item => [item.organization.split(" · ")[0], item.title]) },
   { id: "stack", label: "技能", title: "技术栈", prefix: "skill",
     items: skills.map(item => [item.title, item.items.slice(0,3).join(" · ")]) },
   { id: "education", label: "教育与成果", title: "教育与成果", prefix: "edu",
@@ -139,15 +140,20 @@ function Hero() {
           <GitHubLink />
         </div>
       </div>
-      <dl className="shell hero-facts">
-        {profile.facts.map(({ label, value }) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{label === "Status" && <span className="live-dot" aria-hidden="true" />}{value}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
+  );
+}
+
+function HeroFacts() {
+  return (
+    <dl className="shell hero-facts summary-facts">
+      {profile.facts.map(({ label, value }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{label === "Status" && <span className="live-dot" aria-hidden="true" />}{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -188,20 +194,63 @@ function Section({ id, number, title, children }) {
 function ExperienceCard({ item, id }) {
   return (
     <article id={id} className="experience reveal">
-      <div className="time"><span>{item.period}</span></div>
+      <div className="time">
+        <span>{item.period}</span>
+        {item.sidebar && (
+          <div className="sidebar-lead">
+            <p className="sidebar-role">
+              <span className="dot" aria-hidden="true" />
+              {item.sidebar.role}
+            </p>
+            {item.sidebar.subtitle && (
+              <p className="sidebar-subtitle">{item.sidebar.subtitle}</p>
+            )}
+            <div className="sidebar-stats">
+              {item.sidebar.stats.map((stat) => (
+                <div key={stat.label}>
+                  <strong>{stat.value}</strong>
+                  <small>{stat.label}</small>
+                </div>
+              ))}
+            </div>
+            <p className="sidebar-summary">{item.sidebar.summary}</p>
+          </div>
+        )}
+      </div>
       <div>
         <div className="experience-heading">
           <h3>{item.title}</h3>{item.organization && <span>{item.organization}</span>}
         </div>
+        {item.metrics && item.metrics.length > 0 && (
+          <dl className="exp-metrics">
+            {item.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt>{metric.label}</dt>
+                <dd>{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {item.paragraphs.map((paragraph) => (
           <p key={paragraph} lang={paragraph.startsWith("Super Resolution") ? "en" : undefined}>{paragraph}</p>
         ))}
         {item.highlights.length > 0 && (
           <ul className="highlights">{item.highlights.map((point) => <li key={point}>{point}</li>)}</ul>
         )}
+        {item.flow && item.flow.length > 0 && (
+          <ol className="exp-flow" aria-label="技术链路">
+            {item.flow.map((node, index) => (
+              <li key={node}>
+                <span>{node}</span>
+                {index < item.flow.length - 1 && <i aria-hidden="true">→</i>}
+              </li>
+            ))}
+          </ol>
+        )}
         {item.tags.length > 0 && (
           <ul className="tags">{item.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
         )}
+        {item.showcase && <LaunchShowcase data={item.showcase} />}
         {item.link && (
           <p><a className="button" href={item.link.url} target="_blank" rel="noopener noreferrer">
             {item.link.label} <span aria-hidden="true">↗</span>
@@ -350,12 +399,11 @@ export default function App() {
       <Header scrolled={scrolled} activeSection={activeSection} />
       <main>
         <Hero />
-        <About />
-        <Section id="experience" number="01" title="实习经历">
-          {experience.map((item,i) => <ExperienceCard id={"job-"+i} key={item.period} item={item} />)}
-        </Section>
-        <Section id="work" number="02" title="代表项目">
+        <Section id="work" number="01" title="代表项目">
           {projects.map((item,i) => <ExperienceCard id={"project-"+i} key={item.title} item={item} />)}
+        </Section>
+        <Section id="experience" number="02" title="实习经历">
+          {experience.map((item,i) => <ExperienceCard id={"job-"+i} key={item.period} item={item} />)}
         </Section>
         <Section id="stack" number="03" title="技能栈">
           {skills.map((skill, index) => (
@@ -369,6 +417,10 @@ export default function App() {
           {education.map((item,i) => <ExperienceCard id={"edu-"+i} key={item.title} item={item} />)}
         </Section>
         <Contact />
+        <div className="summary-tail">
+          <HeroFacts />
+          <About />
+        </div>
       </main>
       <footer className="site-footer">
         <div className="shell">

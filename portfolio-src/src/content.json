@@ -50,7 +50,26 @@
         "MCP",
         "GitHub Webhook"
       ],
-      "link": null
+      "link": null,
+      "metrics": [
+        {
+          "value": "80+",
+          "label": "业务表"
+        },
+        {
+          "value": "600",
+          "label": "血缘字段"
+        },
+        {
+          "value": "百万级",
+          "label": "差异校验"
+        }
+      ],
+      "flow": [
+        "SQL 依赖解析",
+        "RAG 血缘图谱",
+        "MCP / PR 行级审查"
+      ]
     },
     {
       "period": "2026.03 — 2026.06",
@@ -71,7 +90,26 @@
         "LangGraph",
         "LangChain"
       ],
-      "link": null
+      "link": null,
+      "metrics": [
+        {
+          "value": "20+",
+          "label": "驱动接口"
+        },
+        {
+          "value": "100+",
+          "label": "测试规范"
+        },
+        {
+          "value": "30",
+          "label": "验证场景"
+        }
+      ],
+      "flow": [
+        "测试规范文档",
+        "LangGraph Agent",
+        "ADB / idb 真机执行"
+      ]
     },
     {
       "period": "2025.09 — 2026.02",
@@ -93,10 +131,99 @@
         "LMDB",
         "GPU 集群"
       ],
-      "link": null
+      "link": null,
+      "metrics": [
+        {
+          "value": "3 万h",
+          "label": "处理语料"
+        },
+        {
+          "value": "6",
+          "label": "编排模块"
+        },
+        {
+          "value": "8%",
+          "label": "异常过滤"
+        }
+      ],
+      "flow": [
+        "原始音频语料",
+        "G2P / 特征提取",
+        "LMDB GPU 集群"
+      ]
     }
   ],
   "projects": [
+    {
+      "period": "2026.07 — 2026.08",
+      "title": "非遗文化电子商城微信小程序",
+      "organization": "校企合作 · 项目负责人（产品 & 技术）",
+      "paragraphs": [
+        "兼任产品设计、后端研发、CI/CD 部署上云与微信平台合规申报，独立推进小程序从 0 到 1 上线，上线 3 日日活（DAU）突破 200+。"
+      ],
+      "highlights": [
+        "用 Go、Gin 和 GORM 设计商城 REST API 与表结构，覆盖登录、商品、购物车、订单、优惠券与会员权益，使用 JWT 鉴权、MySQL 持久化及 Redis 缓存。",
+        "接入微信支付和会员虚拟支付，通过事务与行锁保证权益发放的原子性和幂等性，增加定时补单应对通知丢失及客户端中断。",
+        "负责域名申请与解析、ICP 备案、腾讯云服务器采购与网络配置及微信平台合规申报，基于 Docker 搭建 CI/CD 部署、数据备份与版本回退流程。"
+      ],
+      "tags": [
+        "Go",
+        "Gin",
+        "GORM",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "CI/CD",
+        "腾讯云",
+        "微信支付"
+      ],
+      "link": null,
+      "showcase": {
+        "eyebrow": "Launch Window · 0 → 1",
+        "title": "全链路独立交付与上线",
+        "status": "LIVE · 稳定运行",
+        "metricLabel": "上线 3 日日活 (DAU)",
+        "metricValue": 200,
+        "metricSuffix": "+",
+        "stages": [
+          {
+            "step": "01",
+            "label": "产品设计",
+            "detail": "商城链路与业务建模"
+          },
+          {
+            "step": "02",
+            "label": "后端研发",
+            "detail": "Go + MySQL + 微信支付"
+          },
+          {
+            "step": "03",
+            "label": "部署上云 & 合规",
+            "detail": "域名备案 / 腾讯云 / CI/CD"
+          },
+          {
+            "step": "04",
+            "label": "正式上线",
+            "detail": "微信平台审核通过"
+          }
+        ]
+      },
+      "sidebar": {
+        "role": "项目组负责人",
+        "subtitle": "兼任产品经理 · 核心技术",
+        "stats": [
+          {
+            "value": "10+",
+            "label": "团队成员"
+          },
+          {
+            "value": "甲方",
+            "label": "协同交付"
+          }
+        ],
+        "summary": "统筹 10+ 人项目组与甲方需求对接，主导产品定义、纹样采集与数据整理任务拆解，并负责核心研发与上线验收。"
+      }
+    },
     {
       "period": "2026.09 — 2026.10",
       "title": "gfot 多 Agent 生态管理系统",
@@ -114,32 +241,6 @@
         "Python",
         "Codex",
         "Harness"
-      ],
-      "link": {
-        "label": "查看 gfot 源码",
-        "url": "https://github.com/Wayneway26/gfot"
-      }
-    },
-    {
-      "period": "2026.07 — 2026.08",
-      "title": "非遗文化电子商城微信小程序",
-      "organization": "校企合作 · Go 后端开发",
-      "paragraphs": [
-        "负责商城 REST API、业务模块和表结构设计，覆盖登录、商品、购物车、订单、优惠券与会员权益。"
-      ],
-      "highlights": [
-        "用 Go、Gin 和 GORM 开发后端，采用 JWT 鉴权，使用 MySQL 持久化业务数据、Redis 管理缓存与临时状态。",
-        "接入微信支付和会员虚拟支付，通过事务与行锁保证权益发放的原子性和幂等性，增加定时补单应对通知丢失及客户端中断。",
-        "协调备案、域名和腾讯云资源，使用 Docker 部署，并配套数据备份和版本回退流程。"
-      ],
-      "tags": [
-        "Go",
-        "Gin",
-        "GORM",
-        "MySQL",
-        "Redis",
-        "Docker",
-        "微信支付"
       ],
       "link": null
     }
