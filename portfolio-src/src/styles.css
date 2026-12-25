@@ -546,3 +546,10 @@ article, .skill-row { scroll-margin-top:95px }
     gap: 10px 18px;
   }
 }
+
+.header-actions { display: flex; align-items: center; gap: 16px; }
+.language-switch { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted, #777); white-space: nowrap; }
+.language-switch button { border: 0; padding: 8px 2px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.language-switch button[aria-pressed="true"] { color: var(--fg); font-weight: 700; }
+.language-switch button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 767px) { .header-actions { margin-left: auto; } .menu-toggle { order: 2; } .header-actions { order: 1; } }

@@ -3,19 +3,28 @@ import LaunchShowcase from "./LaunchShowcase.jsx";
 import { Mini } from "./Features.jsx";
 import React, { useEffect, useRef, useState } from "react";
 import content from "./content.json";
+import englishContent from "./content.en.json";
 
-const { profile, experience, projects, education, skills } = content;
-const navigation = [
-  { id: "work", label: "项目", title: "代表项目", prefix: "project",
+let { profile, experience, projects, education, skills } = content;
+let language = "cn";
+let navigation = [];
+function updateContent(lang) {
+  language = lang;
+  ({ profile, experience, projects, education, skills } = lang === "en" ? englishContent : content);
+  navigation = [
+  { id: "work", label: tr("项目", "Projects"), title: tr("代表项目", "Selected projects"), prefix: "project",
     items: projects.map(item => [item.title, item.organization]) },
-  { id: "experience", label: "经历", title: "实习经历", prefix: "job",
+  { id: "experience", label: tr("经历", "Experience"), title: tr("实习经历", "Experience"), prefix: "job",
     items: experience.map(item => [item.organization.split(" · ")[0], item.title]) },
-  { id: "stack", label: "技能", title: "技术栈", prefix: "skill",
+  { id: "stack", label: tr("技能", "Skills"), title: tr("技术栈", "Skills"), prefix: "skill",
     items: skills.map(item => [item.title, item.items.slice(0,3).join(" · ")]) },
-  { id: "education", label: "教育与成果", title: "教育与成果", prefix: "edu",
+  { id: "education", label: tr("教育与成果", "Education"), title: tr("教育与成果", "Education & achievements"), prefix: "edu",
     items: education.map(item => [item.title, item.organization || item.period]) },
-  { id: "contact", label: "联系" },
-];
+  { id: "contact", label: tr("联系", "Contact") },
+  ];
+}
+function tr(cn, en) { return language === "en" ? en : cn; }
+updateContent("cn");
 
 function GitHubLink({ children = "GitHub", className = "" }) {
   return (
@@ -28,7 +37,7 @@ function GitHubLink({ children = "GitHub", className = "" }) {
   );
 }
 
-function Header({ activeSection, scrolled }) {
+function Header({ activeSection, scrolled, lang, setLang }) {
   const [mobile, setMobile] = useState(false);
   const [open, setOpen] = useState(null);
   const header = useRef(null);
@@ -81,15 +90,15 @@ function Header({ activeSection, scrolled }) {
         if (e.pointerType === "mouse" && !mobile && !pinned.current) expand(null);
       }}>
       <div className="shell header-inner">
-        <a className="brand" href="#top" aria-label="回到顶部" onClick={close}>
+        <a className="brand" href="#top" aria-label={tr("回到顶部", "Back to top")} onClick={close}>
           <Mini /><span>Wayne</span>
         </a>
         <button ref={toggle} className="menu-toggle" type="button"
-          aria-label={mobile ? "关闭菜单" : "打开菜单"} aria-expanded={mobile}
+          aria-label={mobile ? tr("关闭菜单", "Close menu") : tr("打开菜单", "Open menu")} aria-expanded={mobile}
           aria-controls="navigation" onClick={() => mobile ? close() : setMobile(true)}>
           <span /><span />
         </button>
-        <nav id="navigation" className="navigation" aria-label="页面导航">
+        <nav id="navigation" className="navigation" aria-label={tr("页面导航", "Main navigation")}>
           {navigation.map(({ id, label, title, items, prefix }) => (
             <div key={id} className="nav-group" onPointerEnter={e => {
               if (e.pointerType === "mouse" && !mobile && open !== id) expand(items ? id : null);
@@ -107,7 +116,7 @@ function Header({ activeSection, scrolled }) {
                   <div className="shell mega-inner">
                     <div className="overview">
                       <h2>{title}</h2>
-                      <a href={`#${id}`} onClick={close}>查看概览 <span aria-hidden="true">↘</span></a>
+                      <a href={`#${id}`} onClick={close}>{tr("查看概览", "View overview")} <span aria-hidden="true">↘</span></a>
                     </div>
                     <div className="destinations">
                       {items.map(([name, detail], i) => (
@@ -123,7 +132,11 @@ function Header({ activeSection, scrolled }) {
             </div>
           ))}
         </nav>
-        <GitHubLink className="header-github" />
+        <div className="header-actions"><div className="language-switch" role="group" aria-label="Language / 语言">
+          <button type="button" aria-pressed={lang === "cn"} onClick={() => setLang("cn")}>CN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+        </div><GitHubLink className="header-github" /></div>
       </div>
     </header>
   );
@@ -136,7 +149,7 @@ function Hero() {
         <h1 id="name">{profile.name}</h1>
         <p className="hero-role">{profile.role}</p>
         <div className="actions">
-          <a className="button primary" href="#experience">查看经历 <span aria-hidden="true">↓</span></a>
+          <a className="button primary" href="#experience">{tr("查看经历", "View experience")} <span aria-hidden="true">↓</span></a>
           <GitHubLink />
         </div>
       </div>
@@ -159,13 +172,13 @@ function HeroFacts() {
 
 function About() {
   const stats = [
-    [experience.length, "段实习经历"],
-    [projects.length, "个代表项目"],
-    [education.filter((item) => item.period.includes("论文")).length, "篇期刊论文"],
+    [experience.length, tr("段实习经历", "internships")],
+    [projects.length, tr("个代表项目", "selected projects")],
+    [1, tr("篇期刊论文", "journal publication")],
   ];
 
   return (
-    <section className="shell about" aria-label="近况">
+    <section className="shell about" aria-label={tr("近况", "About")}>
       <p className="eyebrow"><span className="dot" aria-hidden="true" />Now — {profile.year}</p>
       <div className="reveal">
         <p className="about-intro">{profile.about}</p>
@@ -238,7 +251,7 @@ function ExperienceCard({ item, id }) {
           <ul className="highlights">{item.highlights.map((point) => <li key={point}>{point}</li>)}</ul>
         )}
         {item.flow && item.flow.length > 0 && (
-          <ol className="exp-flow" aria-label="技术链路">
+          <ol className="exp-flow" aria-label={tr("技术链路", "Technical workflow")}>
             {item.flow.map((node, index) => (
               <li key={node}>
                 <span>{node}</span>
@@ -273,14 +286,14 @@ function Contact() {
     clearTimeout(timeoutRef.current);
     try {
       await navigator.clipboard.writeText(profile.email);
-      setStatus("邮箱已复制");
+      setStatus(tr("邮箱已复制", "Email copied"));
     } catch {
       const selection = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(emailRef.current);
       selection?.removeAllRanges();
       selection?.addRange(range);
-      setStatus("邮箱已选中，请手动复制");
+      setStatus(tr("邮箱已选中，请手动复制", "Email selected. Please copy it manually."));
     }
     timeoutRef.current = setTimeout(() => setStatus(""), 3500);
   }
@@ -290,7 +303,7 @@ function Contact() {
       <div className="shell contact-grid">
         <div className="reveal">
           <p className="eyebrow section-number">/ 05 — Contact</p>
-          <h2 id="contact-title">实习与项目合作</h2>
+          <h2 id="contact-title">{tr("实习与项目合作", "Internships & collaborations")}</h2>
           <p className="contact-intro">{profile.contactIntro}</p>
         </div>
         <div className="contact-links reveal">
@@ -298,11 +311,11 @@ function Contact() {
             <span ref={emailRef} className="email-address">
               {profile.email.slice(0, atIndex)}<wbr />{profile.email.slice(atIndex)}
             </span>
-            <span className="copy-label">点击复制</span>
+            <span className="copy-label">{tr("点击复制", "Click to copy")}</span>
           </button>
           <p className="copy-status" role="status">{status}</p>
           <div className="actions">
-            <a className="button primary" href={`mailto:${profile.email}`}>直接写邮件 <span aria-hidden="true">↗</span></a>
+            <a className="button primary" href={`mailto:${profile.email}`}>{tr("直接写邮件", "Send an email")} <span aria-hidden="true">↗</span></a>
             <GitHubLink>{profile.githubName}</GitHubLink>
           </div>
         </div>
@@ -388,6 +401,15 @@ function usePageEffects(rootRef, progressRef) {
 }
 
 export default function App() {
+  const [lang, setLang] = useState("cn");
+  updateContent(lang);
+  useEffect(() => {
+    try { const saved = localStorage.getItem("portfolio-language"); if (saved === "en") setLang(saved); } catch {}
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+    try { localStorage.setItem("portfolio-language", lang); } catch {}
+  }, [lang]);
   const rootRef = useRef(null);
   const progressRef = useRef(null);
   const { scrolled, activeSection } = usePageEffects(rootRef, progressRef);
@@ -396,16 +418,16 @@ export default function App() {
     <div ref={rootRef}>
       <ParticleField />
       <div ref={progressRef} className="progress" aria-hidden="true" />
-      <Header scrolled={scrolled} activeSection={activeSection} />
+      <Header scrolled={scrolled} activeSection={activeSection} lang={lang} setLang={setLang} />
       <main>
         <Hero />
-        <Section id="work" number="01" title="代表项目">
+        <Section id="work" number="01" title={tr("代表项目", "Selected projects")}>
           {projects.map((item,i) => <ExperienceCard id={"project-"+i} key={item.title} item={item} />)}
         </Section>
-        <Section id="experience" number="02" title="实习经历">
+        <Section id="experience" number="02" title={tr("实习经历", "Experience")}>
           {experience.map((item,i) => <ExperienceCard id={"job-"+i} key={item.period} item={item} />)}
         </Section>
-        <Section id="stack" number="03" title="技能栈">
+        <Section id="stack" number="03" title={tr("技能栈", "Skills")}>
           {skills.map((skill, index) => (
             <div id={"skill-"+index} key={skill.title} className="skill-row reveal">
               <h3><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{skill.title}</h3>
@@ -413,7 +435,7 @@ export default function App() {
             </div>
           ))}
         </Section>
-        <Section id="education" number="04" title="教育与成果">
+        <Section id="education" number="04" title={tr("教育与成果", "Education & achievements")}>
           {education.map((item,i) => <ExperienceCard id={"edu-"+i} key={item.title} item={item} />)}
         </Section>
         <Contact />
@@ -426,7 +448,7 @@ export default function App() {
         <div className="shell">
           <span>© {profile.year} {profile.name}</span>
           <span>Built by hand</span>
-          <a href="#top">回到顶部 ↑</a>
+          <a href="#top">{tr("回到顶部", "Back to top")} ↑</a>
         </div>
       </footer>
     </div>

@@ -1,0 +1,345 @@
+{
+  "profile": {
+    "name": "Yiheng Wei",
+    "englishName": "Wei Yiheng",
+    "year": "2026",
+    "role": "AI · Backend · Data Engineering · Deployment",
+    "tagline": "Building backend systems and practical AI agents.",
+    "about": "Interned at HSBC, Porsche China R&D and iFLYTEK AI Research, working on financial data tools, automated testing backends and speech data pipelines.",
+    "github": "https://github.com/Wayneway26",
+    "githubName": "Wayneway26",
+    "email": "w1hilovemusic1226@outlook.com",
+    "contactIntro": "Open to internships and collaborations in backend development and data engineering.",
+    "facts": [
+      {
+        "label": "Status",
+        "value": "Class of 2027 · Available for internships"
+      },
+      {
+        "label": "Education",
+        "value": "Shanghai University of Engineering Science · Master’s"
+      },
+      {
+        "label": "Focus",
+        "value": "Backend / Data Engineering"
+      },
+      {
+        "label": "Stack",
+        "value": "Python, Go, Java, TypeScript, SQL"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "period": "2026.07 — 2026.10",
+      "title": "Backend Developer",
+      "organization": "HSBC · Software Engineering",
+      "paragraphs": [
+        "Built financial data lineage tools, a business analysis agent and a code review agent."
+      ],
+      "highlights": [
+        "Parsed upstream and downstream dependencies using Python and SQL, combining LLMs and RAG for natural-language lineage queries across approximately 80 business tables and 600 fields.",
+        "Developed the analysis interface and backend APIs with TypeScript and Python, implementing six analysis tools and five quality checks for large-scale discrepancy detection and root-cause analysis.",
+        "Used GitHub webhooks, MCP tools and pull request context to generate line-level review comments."
+      ],
+      "tags": [
+        "Python",
+        "SQL",
+        "TypeScript",
+        "RAG",
+        "MCP",
+        "GitHub Webhook"
+      ],
+      "link": null,
+      "metrics": [
+        {
+          "value": "80+",
+          "label": "Business tables"
+        },
+        {
+          "value": "600",
+          "label": "Lineage fields"
+        },
+        {
+          "value": "百万级",
+          "label": "Records checked"
+        }
+      ],
+      "flow": [
+        "SQL dependency parsing",
+        "RAG lineage graph",
+        "MCP / PR review"
+      ]
+    },
+    {
+      "period": "2026.03 — 2026.06",
+      "title": "Backend Developer",
+      "organization": "Porsche China R&D · Test Automation",
+      "paragraphs": [
+        "Developed automated testing backends for in-car systems and mobile apps."
+      ],
+      "highlights": [
+        "Integrated Android and iOS drivers in Python and exposed over 20 reusable device-control and gesture APIs.",
+        "Contributed to a LangGraph and LangChain testing agent, organizing over 100 specifications and validating 30 scenarios covering test generation and execution feedback."
+      ],
+      "tags": [
+        "Python",
+        "ADB",
+        "uiautomator2",
+        "idb",
+        "LangGraph",
+        "LangChain"
+      ],
+      "link": null,
+      "metrics": [
+        {
+          "value": "20+",
+          "label": "Driver APIs"
+        },
+        {
+          "value": "100+",
+          "label": "Test documents"
+        },
+        {
+          "value": "30",
+          "label": "Scenarios"
+        }
+      ],
+      "flow": [
+        "Test specifications",
+        "LangGraph agent",
+        "ADB / idb device execution"
+      ]
+    },
+    {
+      "period": "2025.09 — 2026.02",
+      "title": "Speech Algorithm Engineer",
+      "organization": "iFLYTEK AI Research · TTS Team",
+      "paragraphs": [
+        "Worked on multilingual speech training pipelines and phoneme alignment."
+      ],
+      "highlights": [
+        "Orchestrated six validation and preprocessing modules on GPU clusters and packaged approximately 10,000 hours of multilingual speech data with LMDB.",
+        "Improved G2P and phoneme alignment validation and filtering, identifying approximately 8% anomalous samples.",
+        "Helped process approximately 20,000 hours of English speech, including cleaning, normalization, feature extraction, alignment checks and LMDB dataset construction."
+      ],
+      "tags": [
+        "Python",
+        "TTS",
+        "ETL",
+        "G2P",
+        "LMDB",
+        "GPU 集群"
+      ],
+      "link": null,
+      "metrics": [
+        {
+          "value": "30k h",
+          "label": "Hours processed"
+        },
+        {
+          "value": "6",
+          "label": "Pipeline modules"
+        },
+        {
+          "value": "8%",
+          "label": "Anomalies filtered"
+        }
+      ],
+      "flow": [
+        "Raw audio",
+        "G2P / feature extraction",
+        "LMDB / GPU cluster"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "period": "2026.07 — 2026.08",
+      "title": "Intangible Cultural Heritage WeChat Store",
+      "organization": "Industry collaboration · Product & technical lead",
+      "paragraphs": [
+        "Led product design, backend development, cloud deployment and platform compliance for a WeChat mini program, reaching 200+ daily active users within three days of launch."
+      ],
+      "highlights": [
+        "Designed REST APIs and database schemas using Go, Gin and GORM for accounts, products, carts, orders, coupons and membership, with JWT, MySQL and Redis.",
+        "Integrated WeChat payments and membership payments, using transactions, row locks and scheduled reconciliation to protect fulfillment.",
+        "Managed domain registration, ICP filing, Tencent Cloud configuration and platform compliance, and built Docker-based deployment, backups and rollback workflows."
+      ],
+      "tags": [
+        "Go",
+        "Gin",
+        "GORM",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "CI/CD",
+        "腾讯云",
+        "微信支付"
+      ],
+      "link": null,
+      "showcase": {
+        "eyebrow": "Launch Window · 0 → 1",
+        "title": "From product design to launch",
+        "status": "LIVE · Running",
+        "metricLabel": "Daily active users within 3 days",
+        "metricValue": 200,
+        "metricSuffix": "+",
+        "stages": [
+          {
+            "step": "01",
+            "label": "Product design",
+            "detail": "Commerce flows and business model"
+          },
+          {
+            "step": "02",
+            "label": "Backend development",
+            "detail": "Go + MySQL + WeChat Pay"
+          },
+          {
+            "step": "03",
+            "label": "Cloud & compliance",
+            "detail": "Domain / Tencent Cloud / CI/CD"
+          },
+          {
+            "step": "04",
+            "label": "Launch",
+            "detail": "WeChat platform approval"
+          }
+        ]
+      },
+      "sidebar": {
+        "role": "Project lead",
+        "subtitle": "Product manager · Core developer",
+        "stats": [
+          {
+            "value": "10+",
+            "label": "Team members"
+          },
+          {
+            "value": "Client",
+            "label": "Client delivery"
+          }
+        ],
+        "summary": "Coordinated a team of over 10 and client requirements, led product definition and task planning, and delivered core development and launch."
+      }
+    },
+    {
+      "period": "2026.09 — 2026.10",
+      "title": "gfot Multi-Agent Management System",
+      "organization": "Personal open-source project",
+      "paragraphs": [
+        "Built a macOS client with Electron and Node.js to manage local projects, tasks and conversations, including status monitoring and interruption recovery."
+      ],
+      "highlights": [
+        "Built a local model proxy with Codex credential import and compatible API support, encrypted credential storage, log redaction and restricted proxy authorization.",
+        "Integrated Google Harness² through a Python adapter to generate reviewable prompts and execution constraints from filtered project copies."
+      ],
+      "tags": [
+        "Electron",
+        "Node.js",
+        "Python",
+        "Codex",
+        "Harness"
+      ],
+      "link": null
+    }
+  ],
+  "education": [
+    {
+      "period": "2024.09 — 2027.06",
+      "title": "Shanghai University of Engineering Science",
+      "organization": "Master’s",
+      "paragraphs": [
+        "Materials and Chemical Engineering (AI and large language models)"
+      ],
+      "highlights": [],
+      "tags": [],
+      "link": null
+    },
+    {
+      "period": "2019.09 — 2023.06",
+      "title": "Zhengzhou University of Light Industry",
+      "organization": "Bachelor’s",
+      "paragraphs": [
+        "Data Science and Big Data Technology · Department of Artificial Intelligence"
+      ],
+      "highlights": [],
+      "tags": [],
+      "link": null
+    },
+    {
+      "period": "2025 · Publication",
+      "title": "Super-resolution reconstruction of ultrasound images",
+      "organization": "",
+      "paragraphs": [
+        "Super Resolution Reconstruction of Sonograms Using Residual Dense Conditional Generative Adversarial Network",
+        "Sensors 2025, 25, 6694 · SCI Q2"
+      ],
+      "highlights": [],
+      "tags": [],
+      "link": {
+        "label": "Read the paper",
+        "url": "https://doi.org/10.3390/s25216694"
+      }
+    },
+    {
+      "period": "2025 · Award",
+      "title": "Lanqiao Cup · Shanghai First Prize",
+      "organization": "",
+      "paragraphs": [
+        "Programming contest · 10th place individually."
+      ],
+      "highlights": [],
+      "tags": [],
+      "link": null
+    }
+  ],
+  "skills": [
+    {
+      "title": "Languages",
+      "items": [
+        "Python",
+        "Go",
+        "Java",
+        "C++",
+        "SQL",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "Backend & Delivery",
+      "items": [
+        "Gin",
+        "GORM",
+        "Node.js",
+        "MySQL",
+        "Redis",
+        "JWT",
+        "Docker",
+        "GitHub Webhook"
+      ]
+    },
+    {
+      "title": "AI Engineering",
+      "items": [
+        "RAG",
+        "AI Agent",
+        "LangGraph",
+        "LangChain",
+        "MCP",
+        "Codex"
+      ]
+    },
+    {
+      "title": "Testing & Speech Data",
+      "items": [
+        "Android / iOS automation",
+        "TTS",
+        "ETL",
+        "G2P",
+        "LMDB"
+      ]
+    }
+  ]
+}
