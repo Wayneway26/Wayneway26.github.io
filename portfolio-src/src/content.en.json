@@ -61,7 +61,7 @@
           "label": "Lineage fields"
         },
         {
-          "value": "百万级",
+          "value": "1M+",
           "label": "Records checked"
         }
       ],
@@ -129,7 +129,7 @@
         "ETL",
         "G2P",
         "LMDB",
-        "GPU 集群"
+        "GPU clusters"
       ],
       "link": null,
       "metrics": [
@@ -174,8 +174,8 @@
         "Redis",
         "Docker",
         "CI/CD",
-        "腾讯云",
-        "微信支付"
+        "Tencent Cloud",
+        "WeChat Pay"
       ],
       "link": null,
       "showcase": {
