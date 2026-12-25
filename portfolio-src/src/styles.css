@@ -553,3 +553,31 @@ article, .skill-row { scroll-margin-top:95px }
 .language-switch button[aria-pressed="true"] { color: var(--fg); font-weight: 700; }
 .language-switch button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 767px) { .header-actions { margin-left: auto; } .menu-toggle { order: 2; } .header-actions { order: 1; } }
+
+/* Portfolio presentation inspired by spacious product landing pages. */
+:root { --bg: #faf9f6; --surface: #f0efeb; --fg: #202124; --muted: #5f6368; --line: #e2e1dc; --accent: #315dcf; }
+.site-header { background: rgba(250,249,246,.9); }
+.hero { min-height: min(790px, 92svh); padding-top: 130px; padding-bottom: 90px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; z-index: -1; width: min(720px, 82vw); aspect-ratio: 1; left: 50%; top: 46%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(218,228,255,.62), rgba(245,224,237,.26) 45%, transparent 72%); filter: blur(35px); pointer-events: none; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px; border: 1px solid #dedfdf; border-radius: 100px; background: rgba(255,255,255,.65); font-size: 12px; letter-spacing: .05em; color: var(--muted); margin-bottom: 32px; }
+.hero-kicker-dot { width: 7px; height: 7px; background: #6d91ee; border-radius: 50%; }
+.hero h1 { font-size: clamp(3rem, 6.5vw, 6.25rem); line-height: 1.12; letter-spacing: -.055em; max-width: 1050px; }
+.hero h1 span { color: #737983; }
+.hero-role { max-width: 650px; margin-top: 27px; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.7; color: var(--muted); letter-spacing: 0; }
+.hero .actions { margin-top: 32px; }
+.particle-field { opacity: .35; }
+.reading .particle-field { opacity: .12; }
+.reading main { text-shadow: none; }
+.section { padding-block: 90px; }
+.section-heading { padding-bottom: 26px; }
+.section-heading h2, .contact h2 { font-size: clamp(2.3rem, 4.7vw, 4rem); letter-spacing: -.045em; }
+.experience { padding: 48px 0; }
+.experience:hover, .project:hover { background: transparent; }
+.tags li { border-radius: 100px; }
+@media (max-width: 767px) {
+  .hero { min-height: 720px; min-height: 88svh; padding: 110px 0 65px; }
+  .hero h1 { font-size: clamp(2.7rem, 10vw, 4.5rem); }
+  .hero-kicker { margin-bottom: 24px; }
+  .section { padding-block: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { filter: blur(25px); } }

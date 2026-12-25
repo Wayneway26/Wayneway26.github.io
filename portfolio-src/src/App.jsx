@@ -146,8 +146,9 @@ function Hero() {
   return (
     <section id="top" className="hero" aria-labelledby="name">
       <div className="shell hero-content">
-        <h1 id="name">{profile.name}</h1>
-        <p className="hero-role">{profile.role}</p>
+        <p className="hero-kicker"><span className="hero-kicker-dot" /> {tr("魏亿恒 · 个人作品集", "YIHENG WEI · PORTFOLIO")}</p>
+        <h1 id="name">{tr("构建有用的系统，", "Building useful systems,")}<br /><span>{tr("让想法真正落地。", "bringing ideas to life.")}</span></h1>
+        <p className="hero-role">{tr("你好，我是魏亿恒。", "Hi, I’m Yiheng Wei.")} {profile.tagline}</p>
         <div className="actions">
           <a className="button primary" href="#experience">{tr("查看经历", "View experience")} <span aria-hidden="true">↓</span></a>
           <GitHubLink />
