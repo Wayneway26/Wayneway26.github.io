@@ -95,7 +95,7 @@ function Header({ activeSection, scrolled, lang, setLang }) {
         </a>
         <button ref={toggle} className="menu-toggle" type="button"
           aria-label={mobile ? tr("关闭菜单", "Close menu") : tr("打开菜单", "Open menu")} aria-expanded={mobile}
-          aria-controls="navigation" onClick={() => mobile ? close() : setMobile(true)}>
+          aria-controls="navigation" onClick={() => mobile ? close() : (expand(null), setMobile(true))}>
           <span /><span />
         </button>
         <nav id="navigation" className="navigation" aria-label={tr("页面导航", "Main navigation")}>
@@ -132,10 +132,35 @@ function Header({ activeSection, scrolled, lang, setLang }) {
             </div>
           ))}
         </nav>
-        <div className="header-actions"><div className="language-switch" role="group" aria-label={tr("选择语言", "Language")}>
-          <button type="button" aria-label="中文" lang="zh-CN" aria-pressed={lang === "cn"} onClick={() => setLang("cn")}>CN</button>
-          <button type="button" aria-label="English" lang="en" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
-        </div><GitHubLink className="header-github" /></div>
+        <div className="header-actions">
+          <div className="language-switch" onBlur={e => {
+            if (open === "language" && !e.currentTarget.contains(e.relatedTarget)) expand(null);
+          }}>
+            <button type="button" aria-controls="links-language" aria-expanded={open === "language"}
+              aria-label={tr("选择语言，当前为简体中文", "Select language, currently English")}
+              onClick={() => { setMobile(false); expand(open === "language" ? null : "language", true); }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+              </svg>
+              {lang.toUpperCase()}
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4"/>
+              </svg>
+            </button>
+            <div id="links-language" hidden={open !== "language"}>
+              {[["cn", "简体中文"], ["en", "English"]].map(([code, label]) => (
+                <button key={code} type="button" lang={code === "cn" ? "zh-CN" : "en"}
+                  aria-pressed={lang === code} onClick={e => {
+                    e.currentTarget.parentElement.previousElementSibling.focus();
+                    setLang(code);
+                    close();
+                  }}>
+                  {label}{lang === code && <span aria-hidden="true">✓</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+          <GitHubLink className="header-github" /></div>
       </div>
     </header>
   );

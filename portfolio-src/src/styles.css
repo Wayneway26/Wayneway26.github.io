@@ -548,44 +548,32 @@ article, .skill-row { scroll-margin-top:95px }
 }
 
 .header-actions { display: flex; align-items: center; gap: 16px; }
-.language-switch {
-  position: relative;
-  display: flex;
-  flex: none;
-  padding: 3px;
-  background: var(--surface);
-  border-radius: 99px;
-  box-shadow: inset 0 0 0 1px #18254009;
-}
-.language-switch::before {
-  content: "";
-  position: absolute;
-  inset: 3px auto 3px 3px;
-  width: 38px;
-  border-radius: inherit;
-  background: white;
-  box-shadow: 0 1px 4px #18254024;
-}
-.language-switch:has(button:last-child[aria-pressed=true])::before { transform: translateX(100%); }
+.language-switch { position: relative; }
 .language-switch button {
-  position: relative;
-  width: 38px;
-  height: 30px;
-  padding: 0;
-  border: none;
-  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 10px;
   background: transparent;
-  font: 600 12px/1 var(--sans);
-  letter-spacing: .035em;
-  color: var(--faint);
+  font-size: 14px;
+  white-space: nowrap;
 }
-.language-switch button:hover { color: var(--fg); }
-.language-switch button[aria-pressed=true] { color: var(--accent); }
-.language-switch button:focus-visible { outline-offset: 1px; }
-@media (prefers-reduced-motion: no-preference) {
-  .language-switch::before { transition: transform .2s ease-out; }
-  .language-switch button { transition: color .15s; }
+.language-switch button:hover { background: var(--surface); }
+.language-switch button[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+#links-language {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 156px;
+  padding: 6px;
+  background: var(--bg);
+  border-radius: 14px;
+  box-shadow: 0 2px 16px #18254018, 0 0 0 1px #18254009;
 }
+#links-language button { width: 100%; justify-content: space-between; padding-inline: 12px; }
 @media (min-width:768px) and (max-width:960px) {
   .header-actions .header-github { padding: 7px 9px; gap: 4px; font-size: 12px; }
   .header-inner { gap: 6px; }
