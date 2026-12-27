@@ -132,10 +132,9 @@ function Header({ activeSection, scrolled, lang, setLang }) {
             </div>
           ))}
         </nav>
-        <div className="header-actions"><div className="language-switch" role="group" aria-label="Language / 语言">
-          <button type="button" aria-pressed={lang === "cn"} onClick={() => setLang("cn")}>CN</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+        <div className="header-actions"><div className="language-switch" role="group" aria-label={tr("选择语言", "Language")}>
+          <button type="button" aria-label="中文" lang="zh-CN" aria-pressed={lang === "cn"} onClick={() => setLang("cn")}>CN</button>
+          <button type="button" aria-label="English" lang="en" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
         </div><GitHubLink className="header-github" /></div>
       </div>
     </header>
