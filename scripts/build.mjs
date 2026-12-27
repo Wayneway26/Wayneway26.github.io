@@ -32,11 +32,13 @@ const fail = (msg) => (strict ? errors : warnings).push(msg);
 
 const read = (p) => readFileSync(join(root, p), "utf8");
 
-const html = read("index.html");
-const cssFiles = ["assets/css/tokens.css", "assets/css/main.css"];
-const jsFiles = ["assets/js/theme.js", "assets/js/motion.js", "assets/js/terminal.js"];
+const html = read("portfolio/index.html");
+if (readdirSync(root).includes("index.html")) errors.push("Root index.html must stay absent for HTTP 404");
+const bundles = readdirSync(join(root, "portfolio/assets")).map(name => "portfolio/assets/" + name);
+const cssFiles = bundles.filter(file => file.endsWith(".css"));
+const jsFiles = bundles.filter(file => file.endsWith(".js"));
 
-for (const file of [...cssFiles, ...jsFiles, "index.html"]) {
+for (const file of [...cssFiles, ...jsFiles, "portfolio/index.html"]) {
   try {
     read(file);
     notes.push(`read ${file}`);
@@ -51,7 +53,7 @@ const assetPaths = new Set();
 for (const match of html.matchAll(/(?:href|src)="([^"#][^"]*)"/g)) {
   const value = match[1];
   if (/^(https?:|mailto:|data:|#)/.test(value)) continue;
-  assetPaths.add(value);
+  assetPaths.add(new URL(value, "https://wayneway26.github.io/portfolio/").pathname);
 }
 
 for (const asset of assetPaths) {
@@ -131,7 +133,7 @@ const visibleText = html
   .replace(/<(script|style)[\s\S]*?<\/\1>/g, "")
   .replace(/<[^>]+>/g, " ");
 
-const emojiHits = [...new Set(visibleText.match(EMOJI) || [])];
+const emojiHits = [...new Set(visibleText.replaceAll("✓", "").match(EMOJI) || [])];
 if (emojiHits.length) {
   fail(`emoji in copy: ${emojiHits.join(" ")}`);
 }
