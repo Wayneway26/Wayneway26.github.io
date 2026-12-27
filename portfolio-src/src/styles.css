@@ -582,3 +582,12 @@ article, .skill-row { scroll-margin-top:95px }
 @media (max-width:360px) { .header-inner { gap: 5px; } }
 @media (max-width: 767px) { .header-actions { margin-left: auto; } .menu-toggle { order: 2; } .header-actions { order: 1; } }
 
+
+.org-logo { width: 44px; height: 44px; object-fit: contain; object-position: left center; }
+.org-logo.hsbc, .org-logo.porsche { width: 64px; height: 64px; margin: -10px 0 -10px -10px; }
+.org-logo.iflytek { width: 112px; }
+.contact-grid { display: flex; justify-content: flex-end; }
+.contact-grid .contact-links { width: min(100%, 650px); }
+@media (max-width: 767px) {
+  .time:has(.org-logo) { align-items: center; }
+}

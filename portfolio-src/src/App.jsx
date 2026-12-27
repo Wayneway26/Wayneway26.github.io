@@ -181,39 +181,6 @@ function Hero() {
   );
 }
 
-function HeroFacts() {
-  return (
-    <dl className="shell hero-facts summary-facts">
-      {profile.facts.map(({ label, value }) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{label === "Status" && <span className="live-dot" aria-hidden="true" />}{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function About() {
-  const stats = [
-    [experience.length, tr("段实习经历", "internships")],
-    [projects.length, tr("个代表项目", "selected projects")],
-    [1, tr("篇期刊论文", "journal publication")],
-  ];
-
-  return (
-    <section className="shell about" aria-label={tr("近况", "About")}>
-      <p className="eyebrow"><span className="dot" aria-hidden="true" />Now — {profile.year}</p>
-      <div className="reveal">
-        <p className="about-intro">{profile.about}</p>
-        <ul className="stats">
-          {stats.map(([count, label]) => <li key={label}><strong>{String(count).padStart(2, "0")}</strong>{label}</li>)}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 function Section({ id, number, title, children }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
@@ -229,9 +196,11 @@ function Section({ id, number, title, children }) {
 }
 
 function ExperienceCard({ item, id }) {
+  const logo = { "job-0": "hsbc", "job-1": "porsche", "job-2": "iflytek", "edu-0": "sues", "edu-1": "zzuli" }[id];
   return (
     <article id={id} className="experience reveal">
       <div className="time">
+        {logo && <img className={"org-logo " + logo} src={import.meta.env.BASE_URL + "org/" + logo + ".png"} alt="" />}
         <span>{item.period}</span>
         {item.sidebar && (
           <div className="sidebar-lead">
@@ -323,13 +292,8 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="section contact" aria-labelledby="contact-title">
+    <section id="contact" className="section contact" aria-label={tr("联系", "Contact")}>
       <div className="shell contact-grid">
-        <div className="reveal">
-          <p className="eyebrow section-number">/ 05 — Contact</p>
-          <h2 id="contact-title">{tr("实习与项目合作", "Internships & collaborations")}</h2>
-          <p className="contact-intro">{profile.contactIntro}</p>
-        </div>
         <div className="contact-links reveal">
           <button className="copy-email" type="button" onClick={copyEmail}>
             <span ref={emailRef} className="email-address">
@@ -338,10 +302,6 @@ function Contact() {
             <span className="copy-label">{tr("点击复制", "Click to copy")}</span>
           </button>
           <p className="copy-status" role="status">{status}</p>
-          <div className="actions">
-            <a className="button primary" href={`mailto:${profile.email}`}>{tr("直接写邮件", "Send an email")} <span aria-hidden="true">↗</span></a>
-            <GitHubLink>{profile.githubName}</GitHubLink>
-          </div>
         </div>
       </div>
     </section>
@@ -463,18 +423,7 @@ export default function App() {
           {education.map((item,i) => <ExperienceCard id={"edu-"+i} key={item.title} item={item} />)}
         </Section>
         <Contact />
-        <div className="summary-tail">
-          <HeroFacts />
-          <About />
-        </div>
       </main>
-      <footer className="site-footer">
-        <div className="shell">
-          <span>© {profile.year} {profile.name}</span>
-          <span>Built by hand</span>
-          <a href="#top">{tr("回到顶部", "Back to top")} ↑</a>
-        </div>
-      </footer>
     </div>
   );
 }
