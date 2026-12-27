@@ -9,11 +9,11 @@
     "github": "https://github.com/Wayneway26",
     "githubName": "Wayneway26",
     "email": "w1hilovemusic1226@outlook.com",
-    "contactIntro": "Open to internships and collaborations in backend development and data engineering.",
+    "contactIntro": "I graduate in 2027 and am available to start immediately. I’m looking for full-time roles in software engineering, AI engineering or algorithms.",
     "facts": [
       {
         "label": "Status",
-        "value": "Class of 2027 · Available for internships"
+        "value": "Master’s class of 2027 · Available now"
       },
       {
         "label": "Education",
@@ -32,14 +32,14 @@
   "experience": [
     {
       "period": "2026.07 — 2026.10",
-      "title": "Backend Developer",
+      "title": "Backend Engineering Intern",
       "organization": "HSBC · Software Engineering",
       "paragraphs": [
         "Built financial data lineage tools, a business analysis agent and a code review agent."
       ],
       "highlights": [
-        "Parsed upstream and downstream dependencies using Python and SQL, combining LLMs and RAG for natural-language lineage queries across approximately 80 business tables and 600 fields.",
-        "Developed the analysis interface and backend APIs with TypeScript and Python, implementing six analysis tools and five quality checks for large-scale discrepancy detection and root-cause analysis.",
+        "Mapped dependencies across roughly 80 tables and 600 fields with Python and SQL. A RAG interface let analysts trace anomalous fields to upstream sources in natural language.",
+        "Built a financial analysis agent in TypeScript and Python. It chose each next step based on prior results, using six tools and five types of checks to diagnose discrepancies across millions of records.",
         "Used GitHub webhooks, MCP tools and pull request context to generate line-level review comments."
       ],
       "tags": [
@@ -53,7 +53,7 @@
       "link": null,
       "metrics": [
         {
-          "value": "80+",
+          "value": "≈80",
           "label": "Business tables"
         },
         {
@@ -66,21 +66,21 @@
         }
       ],
       "flow": [
-        "SQL dependency parsing",
-        "RAG lineage graph",
-        "MCP / PR review"
+        "Anomalous field",
+        "Trace transformations",
+        "Identify source"
       ]
     },
     {
       "period": "2026.03 — 2026.06",
-      "title": "Backend Developer",
+      "title": "Backend Engineering Intern",
       "organization": "Porsche China R&D · Test Automation",
       "paragraphs": [
         "Developed automated testing backends for in-car systems and mobile apps."
       ],
       "highlights": [
-        "Integrated Android and iOS drivers in Python and exposed over 20 reusable device-control and gesture APIs.",
-        "Contributed to a LangGraph and LangChain testing agent, organizing over 100 specifications and validating 30 scenarios covering test generation and execution feedback."
+        "Integrated ADB and uiautomator2 for Android and idb and facebook-wda for iOS in Python. Exposed device controls and gestures through 20+ reusable APIs and helpers.",
+        "Helped build a LangGraph and LangChain testing agent. Indexed 100+ specifications, API documents and past tests for retrieval, then tested code generation and feedback-driven revisions in 30 scenarios."
       ],
       "tags": [
         "Python",
@@ -98,7 +98,7 @@
         },
         {
           "value": "100+",
-          "label": "Test documents"
+          "label": "Reference documents"
         },
         {
           "value": "30",
@@ -113,14 +113,14 @@
     },
     {
       "period": "2025.09 — 2026.02",
-      "title": "Speech Algorithm Engineer",
+      "title": "Speech Algorithm Intern",
       "organization": "iFLYTEK AI Research · TTS Team",
       "paragraphs": [
         "Worked on multilingual speech training pipelines and phoneme alignment."
       ],
       "highlights": [
-        "Orchestrated six validation and preprocessing modules on GPU clusters and packaged approximately 10,000 hours of multilingual speech data with LMDB.",
-        "Improved G2P and phoneme alignment validation and filtering, identifying approximately 8% anomalous samples.",
+        "Orchestrated six processing modules on a cluster of roughly 1,000 GPUs and packaged about 10,000 hours of speech in low-resource languages using LMDB.",
+        "Helped refine G2P and phoneme alignment checks for unusual durations, timing offsets and transcript mismatches, filtering out roughly 8% of samples.",
         "Helped process approximately 20,000 hours of English speech, including cleaning, normalization, feature extraction, alignment checks and LMDB dataset construction."
       ],
       "tags": [
@@ -157,14 +157,14 @@
     {
       "period": "2026.07 — 2026.08",
       "title": "Intangible Cultural Heritage WeChat Store",
-      "organization": "Industry collaboration · Product & technical lead",
+      "organization": "Industry collaboration · Team lead & Go developer",
       "paragraphs": [
-        "Led product design, backend development, cloud deployment and platform compliance for a WeChat mini program, reaching 200+ daily active users within three days of launch."
+        "Led a team of eight to launch a WeChat store for cultural heritage products. I built the Go backend and deployed the service. Peak daily active users exceeded 200."
       ],
       "highlights": [
         "Designed REST APIs and database schemas using Go, Gin and GORM for accounts, products, carts, orders, coupons and membership, with JWT, MySQL and Redis.",
-        "Integrated WeChat payments and membership payments, using transactions, row locks and scheduled reconciliation to protect fulfillment.",
-        "Managed domain registration, ICP filing, Tencent Cloud configuration and platform compliance, and built Docker-based deployment, backups and rollback workflows."
+        "Integrated WeChat Pay and virtual payments for memberships. Transactions and row locks prevented duplicate grants while allowing membership extensions. Scheduled reconciliation recovered missed payment notifications.",
+        "Coordinated domain registration, ICP filing and Tencent Cloud resources. Deployed with Docker and set up backups and rollbacks."
       ],
       "tags": [
         "Go",
@@ -173,16 +173,15 @@
         "MySQL",
         "Redis",
         "Docker",
-        "CI/CD",
         "Tencent Cloud",
         "WeChat Pay"
       ],
       "link": null,
       "showcase": {
         "eyebrow": "Launch Window · 0 → 1",
-        "title": "From product design to launch",
-        "status": "LIVE · Running",
-        "metricLabel": "Daily active users within 3 days",
+        "title": "From design to launch",
+        "status": "Launched",
+        "metricLabel": "Peak daily active users",
         "metricValue": 200,
         "metricSuffix": "+",
         "stages": [
@@ -199,7 +198,7 @@
           {
             "step": "03",
             "label": "Cloud & compliance",
-            "detail": "Domain / Tencent Cloud / CI/CD"
+            "detail": "ICP filing / Tencent Cloud / Docker"
           },
           {
             "step": "04",
@@ -210,18 +209,14 @@
       },
       "sidebar": {
         "role": "Project lead",
-        "subtitle": "Product manager · Core developer",
+        "subtitle": "Go backend developer",
         "stats": [
           {
-            "value": "10+",
+            "value": "8",
             "label": "Team members"
-          },
-          {
-            "value": "Client",
-            "label": "Client delivery"
           }
         ],
-        "summary": "Coordinated a team of over 10 and client requirements, led product definition and task planning, and delivered core development and launch."
+        "summary": "Worked with the client to define requirements, assign pattern collection and data preparation tasks, and coordinate launch acceptance."
       }
     },
     {
@@ -251,11 +246,15 @@
       "title": "Shanghai University of Engineering Science",
       "organization": "Master’s",
       "paragraphs": [
-        "Materials and Chemical Engineering (AI and large language models)"
+        "Materials and Chemical Engineering (AI and large language models)",
+        "In December 2026, the university announced an agreement with MIT to jointly establish the City Science Lab at SUES (CSL@SUES)."
       ],
       "highlights": [],
       "tags": [],
-      "link": null
+      "link": {
+        "label": "University announcement (Chinese)",
+        "url": "https://www.sues.edu.cn/9f/4f/c26733a302927/page.htm"
+      }
     },
     {
       "period": "2019.09 — 2023.06",
